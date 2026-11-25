@@ -1,0 +1,97 @@
+.lesson-multiple-choice {
+    display: grid;
+    gap: 20px;
+}
+
+.lesson-multiple-choice-question {
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 10px;
+}
+
+.lesson-multiple-choice-question legend {
+    padding: 0 6px;
+    color: var(--color-ink);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.lesson-multiple-choice-options {
+    display: grid;
+    gap: 10px;
+    margin: 10px 0 16px;
+}
+
+.lesson-multiple-choice-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.lesson-multiple-choice-option-feedback {
+    margin-left: auto;
+    color: var(--color-text-muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.lesson-multiple-choice-option.is-correct {
+    color: var(--color-green-deep);
+}
+
+.lesson-multiple-choice-option.is-correct .lesson-multiple-choice-option-feedback {
+    color: var(--color-green-deep);
+}
+
+.lesson-multiple-choice-option.is-incorrect,
+.lesson-multiple-choice-option.is-incorrect .lesson-multiple-choice-option-feedback {
+    color: var(--color-accent);
+}
+
+.lesson-multiple-choice-option input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--color-green);
+    flex: 0 0 auto;
+}
+
+.lesson-multiple-choice-option input:focus-visible,
+.lesson-multiple-choice-check:focus-visible {
+    outline: 3px solid var(--color-focus-green);
+    outline-offset: 2px;
+}
+
+.lesson-multiple-choice-check {
+    padding: 9px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--color-green);
+    color: var(--color-white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lesson-multiple-choice-check:hover {
+    background: var(--color-green-hover);
+}
+
+.lesson-multiple-choice-feedback {
+    min-height: 1.5em;
+    margin: 12px 0 0;
+    color: var(--color-ink);
+    font-weight: 700;
+}
+
+@media (max-width: 520px) {
+    .lesson-multiple-choice-question {
+        padding: 14px;
+    }
+}

@@ -49,4 +49,7 @@
     {% if "gallery" in element_types %}
     <script src="{{ url_for('static', filename='js/lessons/elements/gallery.js') }}" defer></script>
     {% endif %}
+    {% if "multiple-choice" in element_types %}
+    <script src="{{ url_for('static', filename='js/lessons/elements/multiple-choice.js') }}" defer></script>
+    {% endif %}
 {% endblock %}

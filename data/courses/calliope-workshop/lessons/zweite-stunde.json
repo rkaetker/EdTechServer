@@ -1,9 +1,138 @@
 {
   "id": "zweite-stunde",
-  "label": "Der Computer - Meine Befehlsmaschine",
-  "title": "Der Computer - Meine Befehlsmaschine",
-  "subtitle": "",
-  "description": "",
+  "label": "Der Computer – meine Befehlsmaschine",
+  "title": "Der Computer – meine Befehlsmaschine",
+  "subtitle": "Ein vorbereitetes Programm verstehen und verändern",
+  "description": "Du lernst den Calliope mini und die MakeCode-IDE kennen. An einem vorbereiteten Programm entdeckst du, dass ein Computer feste Befehle ausführt, und änderst Text, Zahl und LED-Bild.",
   "number": "02/12",
-  "elements": []
+  "elements": [
+    {
+      "type": "instructions",
+      "heading": "Dein erstes Programm verändern",
+      "subtitle": "Ändere nur die vorbereiteten Inhalte. Lass die Blöcke an ihrem Platz und füge keine neuen Programmabläufe hinzu.",
+      "steps": [
+        {
+          "heading": "Aufgabe 1: Ändere den Text und die Zahl",
+          "text": "Klicke in den Text des Blocks „zeige Text“ und ersetze ihn durch eine kurze Begrüßung. Wenn du in das weiße Feld des Blocks „zeige Zahl“ klickst kannst du zusätzlich die Zahl verändern."
+        },
+        {
+          "heading": "Aufgabe 2: Gestalte die LED-Matrix",
+          "text": "Öffne im vorbereiteten LED-Block die Anzeige und ändere einige leuchtende Punkte. Gestalte zum Beispiel ein eigenes einfaches Muster. Der Block bleibt an seinem Platz. Außerdem kannst du ein anderes fertiges Muster auswählen."
+        },
+        {
+          "heading": "Aufgabe 3: Simulation",
+          "text": "Klicke ganz links auf den grünen Knopf mit dem Dreieick (Play-Button) um einmal die Simulation zu starten."
+        },
+        {
+          "heading": "Aufgabe 4: Programm hochladen",
+          "text": "Nachdem du das Programm einmal getestet hast kannst du es auf die Calliope hochladen, fallst du nicht mehr weißt wie es geht schaue in der Stunde „Allgemeines“."
+        }
+      ]
+    },
+        {
+      "type": "gallery",
+      "heading": "Das vorbereitete Programm entdecken",
+      "subtitle": "Sieh dir die Blöcke an und beschreibe, was der Calliope damit macht. Die Reihenfolge und die türkisfarbenen Programmblöcke bleiben heute vorbereitet.",
+      "images": [
+        {
+          "image": "zweite-stunde/Übersicht.png",
+          "alt": "MakeCode-Editor mit Calliope-Simulator links und einem vorbereiteten Programm: Beim Start werden Text und Zahl angezeigt, dauerhaft ein Herz und ein LED-Muster.",
+          "heading": "Ein Programm aus festen Befehlen",
+          "text": "Im Programm steht, was der Calliope anzeigen soll: Beim Start erscheinen ein Text und die Zahl 67. Im bereits vorbereiteten Dauerhaft-Block wechseln sich ein Herz und ein LED-Muster ab. Die gelben Notizen erklären die Blöcke und stellen Fragen."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "Programm und Wirkung zuordnen",
+      "subtitle": "Vier Blöcke sind einzelne Befehle. Die beiden türkisfarbenen Blöcke legen fest, wann diese Befehle ausgeführt werden.",
+      "headers": ["Block", "Das macht der Calliope"],
+      "rows": [
+        ["Beim Start", "Dieser Block wird einmal ausgeführt, wenn das Programm startet. Darin stehen die Befehle für den Text und die Zahl."],
+        ["Zeige Text", "Zeigt den eingetragenen Text auf der LED-Matrix an."],
+        ["Zeige Zahl 67", "Zeigt die Zahl 67 auf der LED-Matrix an."],
+        ["Dauerhaft", "Dieser Block wiederholt die darin enthaltenen Befehle, solange das Programm läuft."],
+        ["Zeige Symbol für 600 ms", "Zeigt das ausgewählte Symbol – hier ein Herz – für 600 Millisekunden an."],
+        ["Zeige LEDs", "Zeigt das im Block eingestellte Muster auf der LED-Matrix an."]
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "heading": "Hast du das Programm verstanden?",
+      "subtitle": "Wähle bei jeder Frage alle passenden Antworten aus und prüfe deine Auswahl.",
+      "questions": [
+        {
+          "prompt": "Welche vier Blöcke sind Befehle im vorbereiteten Programm?",
+          "options": [
+            {
+              "text": "Zeige Text",
+              "correct": true
+            },
+            {
+              "text": "Zeige Zahl",
+              "correct": true
+            },
+            {
+              "text": "Zeige Symbol für 600 ms",
+              "correct": true
+            },
+            {
+              "text": "Zeige LEDs",
+              "correct": true
+            },
+            {
+              "text": "Beim Start",
+              "correct": false
+            },
+            {
+              "text": "Dauerhaft",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "Was passiert im Block „Beim Start“?",
+          "options": [
+            {
+              "text": "Ein Text wird angezeigt.",
+              "correct": true
+            },
+            {
+              "text": "Eine Zahl wird angezeigt.",
+              "correct": true
+            },
+            {
+              "text": "Das Herz wird immer wieder angezeigt.",
+              "correct": false
+            },
+            {
+              "text": "Der Block wird einmal ausgeführt, wenn das Programm startet.",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "prompt": "Was stimmt über den Block „Dauerhaft“?",
+          "options": [
+            {
+              "text": "Die Befehle darin werden immer wieder ausgeführt.",
+              "correct": true
+            },
+            {
+              "text": "Das Herz wird für 600 Millisekunden angezeigt.",
+              "correct": true
+            },
+            {
+              "text": "Danach zeigt der Calliope das eingestellte LED-Muster.",
+              "correct": true
+            },
+            {
+              "text": "Der Block wird nur ein einziges Mal beim Start ausgeführt.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

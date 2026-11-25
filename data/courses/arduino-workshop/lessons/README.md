@@ -60,5 +60,11 @@ jeder Zeile unter `rows` den passenden Zellenwert. Die Kopfzeile wird
 hervorgehoben dargestellt; fehlende Zellen bleiben leer.
 
 Ein `instructions`-Element zeigt nummerierte Schritte mit jeweils einer
-Überschrift und einem erklärenden Text. Nutze es zum Beispiel für
-Schritt-für-Schritt-Anleitungen.
+Überschrift und einem erklärenden Text. Optional kann ein Schritt eine Liste
+`bullets` mit Stichpunkten enthalten. Nutze diese zum Beispiel, um mehrere
+Teilschritte oder Auswahlmöglichkeiten übersichtlich darzustellen.
+
+Ein `multiple-choice`-Element enthält Fragen mit jeweils einer Liste von
+Antwortmöglichkeiten. Jede Option hat einen Anzeigetext (`text`) und ein
+boolesches Feld (`correct`). Mehrere Antworten pro Frage können richtig sein.
+Lernende können ihre Auswahl direkt in der Stunde prüfen.

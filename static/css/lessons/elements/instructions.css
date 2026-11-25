@@ -41,6 +41,15 @@
     line-height: 1.6;
 }
 
+.lesson-instruction-bullets {
+    display: grid;
+    gap: 5px;
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+}
+
 @media (max-width: 520px) {
     .lesson-instructions {
         gap: 15px;

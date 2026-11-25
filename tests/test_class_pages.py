@@ -124,6 +124,48 @@ class ClassPageTests(unittest.TestCase):
         self.assertIn("<td>Leuchtet</td>", response)
         self.assertIn("<td>Rot</td>", response)
 
+    def test_multiple_choice_element_renders_questions_and_answer_controls(self):
+        lesson = self.client.get(
+            f"/classes/{self.class_id}/lessons/zweite-stunde"
+        )
+
+        self.assertEqual(lesson.status_code, 200)
+        self.assertIn(b"Hast du das Programm verstanden?", lesson.data)
+        self.assertIn(b"Welche vier Bl\xc3\xb6cke sind einzelne Anzeige-Befehle", lesson.data)
+        self.assertEqual(lesson.data.count(b'data-multiple-choice-question'), 4)
+        self.assertIn(b'type="checkbox" data-correct="true"', lesson.data)
+        self.assertIn(b'data-option-feedback', lesson.data)
+        self.assertIn(
+            b"/static/js/lessons/elements/multiple-choice.js",
+            lesson.data,
+        )
+
+    def test_instruction_steps_render_optional_bullet_points(self):
+        lesson = self.client.get(
+            "/classes/A1B2C3/lessons/zweite-stunde"
+        )
+
+        self.assertEqual(lesson.status_code, 200)
+        for symbol in (
+            "SMILEY",
+            "HERZ",
+            "HAUS",
+            "GLUEHBIRNE",
+            "STERN",
+            "WLAN",
+            "SCHLOSS",
+            "ROBOTER",
+            "PACMAN",
+            "ALIEN",
+        ):
+            with self.subTest(symbol=symbol):
+                self.assertIn(f"<li>{symbol}</li>".encode(), lesson.data)
+        self.assertIn(
+            "Eine 1 bedeutet: Die LED leuchtet.".encode(),
+            lesson.data,
+        )
+        self.assertIn(b"warte_sekunden(3);", lesson.data)
+
     def test_unselected_content_is_not_available(self):
         response = self.client.get(
             f"/classes/{self.class_id}/lessons/not-selected"

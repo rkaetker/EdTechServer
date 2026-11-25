@@ -1,0 +1,21 @@
+{% from "lessons/elements/master.html" import element_card %}
+{% call element_card(element) %}
+<div class="lesson-multiple-choice">
+    {% for question in element.questions %}
+    <fieldset class="lesson-multiple-choice-question" data-multiple-choice-question>
+        <legend>{{ question.prompt }}</legend>
+        <div class="lesson-multiple-choice-options">
+            {% for option in question.options %}
+            <label class="lesson-multiple-choice-option">
+                <input type="checkbox" data-correct="{{ 'true' if option.correct else 'false' }}">
+                <span>{{ option.text }}</span>
+                <span class="lesson-multiple-choice-option-feedback" data-option-feedback></span>
+            </label>
+            {% endfor %}
+        </div>
+        <button class="lesson-multiple-choice-check" type="button">Antwort prüfen</button>
+        <p class="lesson-multiple-choice-feedback" aria-live="polite"></p>
+    </fieldset>
+    {% endfor %}
+</div>
+{% endcall %}

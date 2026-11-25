@@ -5,6 +5,13 @@
     <li class="lesson-instruction-step">
         <h3>{{ step.heading }}</h3>
         <p>{{ step.text }}</p>
+        {% if step.bullets %}
+        <ul class="lesson-instruction-bullets">
+            {% for bullet in step.bullets %}
+            <li>{{ bullet }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
     </li>
     {% endfor %}
 </ol>

@@ -1,9 +1,147 @@
 {
   "id": "zweite-stunde",
-  "label": "Grundlagen",
-  "title": "Grundlagen",
-  "subtitle": "",
-  "description": "",
+  "label": "Die LED-Matrix programmieren",
+  "title": "Die LED-Matrix programmieren",
+  "subtitle": "Vorbereitete Befehle in loop() verstehen und verändern",
+  "description": "Du lernst die vorbereiteten Funktionen für die LED-Matrix kennen und veränderst ein bestehendes Arduino-Programm. Dabei passt du Symbole, ein eigenes Bild sowie einen Text an. Bearbeitet wird nur der vorbereitete Bereich loop(); setup() bleibt unverändert.",
   "number": "02/12",
-  "elements": []
+  "elements": [
+    {
+      "type": "instructions",
+      "heading": "Dein Programm verändern",
+      "subtitle": "Der Sketch ist bereits vorbereitet. Ändere nur die Befehle in loop(). Lass setup() und die vorbereiteten Funktionen unverändert.",
+      "steps": [
+        {
+          "heading": "Aufgabe 1: Wähle ein anderes Symbol",
+          "text": "Suche in loop() den Befehl zeige(WLAN);. Ersetze WLAN in der Klammer durch einen der vorbereiteten Symbolnamen. Achte auf die Großschreibung und schreibe den Namen ohne Anführungszeichen.",
+          "bullets": ["SMILEY,HERZ,HAUS,GLUEHBIRNE,STERN,WLAN,SCHLOSS,ROBOTER,PACMAN,ALIEN"]
+        },
+        {
+          "heading": "Aufgabe 2: Mein eigener Text",
+          "text": "Im Befehl zeige(alles_an); wird ein vorbereitetes LED-Bild angezeigt. Ersetze alles_an durch alles_aus oder mein_Symbol_I und beobachte den Unterschied.",
+          "bullets": [
+            "Ändere im letzten zeige-Befehl nur den Text zwischen den Anführungszeichen.",
+            "Die Zahl nach dem Text bestimmt wie schnell der Text über den Arduino läuft. Eine kleinere Zahl lässt den Text schneller, eine größere Zahl langsamer laufen."
+          ]
+        },
+        {
+          "heading": "Aufgabe 3: Entdecke den Matrix-Aufbau und erstelle deine eigenen Symbole.",
+          "text": "Oben im Editor findest du zwei Tabs. Öffne zuerst meine_Symbole.h, um anzusehen, wie die vorbereiteten LED-Bilder aufgebaut sind.",
+          "bullets": [
+            "Ein Bild besteht aus 8 Zeilen und 12 Spalten. Jede Zahl steht für eine LED an dieser Stelle der Matrix.",
+            "Eine 1 bedeutet: Die LED leuchtet. Eine 0 bedeutet: Die LED bleibt aus.",
+            "Du kannst einfach, indem du die 0 und 1 tausch ganz einfach deine eigenen Symbole erstellen.",
+            "Nun musst du nichts mehr machen außer den Namen deines Symbols in den zeige-Befehl eintragen"
+          ]
+        },
+        {
+          "heading": "Aufgabe 4: Lass die Matrix drei Sekunden dunkel",
+          "text": "Ergänze die beiden Befehle ganz am Ende von loop(), direkt vor der schließenden Klammer. Lade das Programm anschließend auf den Arduino.",
+          "bullets": [
+            "Füge zuerst loeschen(); ein. Dadurch gehen alle LEDs aus.",
+            "Schreibe direkt darunter warte_sekunden(3);. Der Warte-Befehl pausiert das Programm; die 3 steht für drei Sekunden.",
+            "Kontrolliere dein Ergebnis: Nach dem Lauftext soll die Matrix gelöscht werden und drei Sekunden dunkel bleiben, bevor loop() erneut beginnt."
+          ]
+        }
+      ]
+    },
+    {
+      "type": "gallery",
+      "heading": "Das vorbereitete Programm entdecken",
+      "subtitle": "Finde die Befehle in loop() wieder. Die Bilder zeigen den vorbereiteten Sketch und Beispiele für LED-Bilder.",
+      "images": [
+        {
+          "image": "zweite-stunde/Übersicht.png",
+          "alt": "Arduino IDE mit vorbereitetem Programm: In loop() werden ein WLAN-Symbol, ein LED-Bild und ein scrollender Text angezeigt.",
+          "heading": "Befehle in loop()",
+          "text": "Im vorbereiteten Bereich loop() stehen nacheinander zeige(WLAN);, zeige(alles_an); und ein zeige-Befehl für Text. Dazwischen pausiert der Sketch jeweils drei Sekunden. Verändere nur loop(); setup() und die vorbereiteten Funktionen bleiben unverändert."
+        },
+        {
+          "image": "zweite-stunde/Symbole.png",
+          "alt": "Arduino IDE mit vorbereiteten 8 mal 12 großen LED-Bildern aus Einsen und Nullen, darunter alles_an, alles_aus und mein_Symbol_I.",
+          "heading": "LED-Bilder bestehen aus Punkten",
+          "text": "Ein Bild wird als Raster aus 8 Zeilen und 12 Spalten gespeichert. Jede Stelle im Raster steht für eine LED: Eine 1 bedeutet, dass die LED leuchtet; eine 0 bedeutet, dass sie aus ist. Im Tab meine_Symbole.h kannst du die vorbereiteten Raster ansehen. Heute änderst du nur loop() und wählst dort ein Bild aus; die Raster bleiben unverändert."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "Befehle für die LED-Matrix",
+      "subtitle": "Die vorbereiteten Funktionen zeigen Symbole, Bilder oder Text an, pausieren das Programm oder löschen die Matrix.",
+      "headers": ["Befehl in loop()", "Das macht der Arduino"],
+      "rows": [
+        ["zeige(WLAN);", "Zeigt ein vorbereitetes Symbol. Verfügbare Namen: SMILEY, HERZ, HAUS, GLUEHBIRNE, STERN, WLAN, SCHLOSS, ROBOTER, PACMAN und ALIEN. Schreibe sie genau in Großbuchstaben und ohne Anführungszeichen."],
+        ["zeige(alles_an);", "Zeigt ein selbst festgelegtes Bild aus einem 8-mal-12-Raster. Die Zahlen des Bildes sind an anderer Stelle vorbereitet; in loop() wählst du den Namen aus."],
+        ["zeige(\"Hallo!\", 100);", "Lässt den Text über die LED-Matrix laufen. Der Text steht in Anführungszeichen. Die Zahl gibt die Wartezeit zwischen den Anzeigeschritten in Millisekunden an: kleiner bedeutet schneller."],
+        ["warten();", "Ein Warte-Befehl pausiert das Programm an dieser Stelle. Im vorbereiteten Sketch wird dafür warte_sekunden(3); verwendet; die 3 bedeutet, dass drei Sekunden gewartet wird."],
+        ["loeschen();", "Schaltet alle LEDs der Matrix aus."]
+      ]
+    },
+    {
+      "type": "multiple-choice",
+      "heading": "Hast du die Befehle verstanden?",
+      "subtitle": "Wähle bei jeder Frage alle passenden Antworten aus und prüfe deine Auswahl.",
+      "questions": [
+        {
+          "prompt": "Was kann der Befehl zeige(...) auf der LED-Matrix anzeigen?",
+          "options": [
+            {
+              "text": "Ein vorbereitetes Symbol wie WLAN oder ein Herz.",
+              "correct": true
+            },
+            {
+              "text": "Ein vorbereitetes Bild aus einem LED-Raster.",
+              "correct": true
+            },
+            {
+              "text": "Einen Text, der über die Matrix läuft.",
+              "correct": true
+            },
+            {
+              "text": "Die Arduino IDE auf dem Bildschirm.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "Was bedeutet die Zahl im Befehl zeige(\"Hallo!\", 100)?",
+          "options": [
+            {
+              "text": "Sie bestimmt die Wartezeit zwischen den Anzeigeschritten in Millisekunden.",
+              "correct": true
+            },
+            {
+              "text": "Eine kleinere Zahl lässt den Text schneller laufen.",
+              "correct": true
+            },
+            {
+              "text": "Sie bestimmt, wie viele Buchstaben der Text hat.",
+              "correct": false
+            },
+            {
+              "text": "Sie wählt ein WLAN-Symbol aus.",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "Was passiert mit dem Befehl loeschen();?",
+          "options": [
+            {
+              "text": "Alle LEDs der Matrix werden ausgeschaltet.",
+              "correct": true
+            },
+            {
+              "text": "Der Text wird schneller angezeigt.",
+              "correct": false
+            },
+            {
+              "text": "Ein Herz wird angezeigt.",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
