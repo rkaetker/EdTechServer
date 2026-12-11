@@ -20,11 +20,15 @@
           "text": "Öffne im vorbereiteten LED-Block die Anzeige und ändere einige leuchtende Punkte. Gestalte zum Beispiel ein eigenes einfaches Muster. Der Block bleibt an seinem Platz. Außerdem kannst du ein anderes fertiges Muster auswählen."
         },
         {
-          "heading": "Aufgabe 3: Simulation",
+          "heading": "Aufgabe 3: Farbe ändern",
+          "text": "Wenn du auf die Farbe im Block „setze Farbe auf“ klickst kannst du die Farbe der RGB-LED auf der Calliope ändern."
+        },
+        {
+          "heading": "Aufgabe 4: Simulation",
           "text": "Klicke ganz links auf den grünen Knopf mit dem Dreieick (Play-Button) um einmal die Simulation zu starten."
         },
         {
-          "heading": "Aufgabe 4: Programm hochladen",
+          "heading": "Aufgabe 5: Programm hochladen",
           "text": "Nachdem du das Programm einmal getestet hast kannst du es auf die Calliope hochladen, fallst du nicht mehr weißt wie es geht schaue in der Stunde „Allgemeines“."
         }
       ]

@@ -2,8 +2,8 @@
   "id": "dritte-stunde",
   "label": "Weitere Befehle für die Calliope",
   "title": "Weitere Befehle für die Calliope",
-  "subtitle": "",
-  "description": "",
+  "subtitle": "Knöpfe, RGB-LED und Töne",
+  "description": "In dieser Stunde lernst du wie die Calliope geräusche machen kann und wie man eine kleine einfache Steuerung mit den zwei eingebauten Knöpfen einbauen kann. ",
   "number": "03/12",
   "elements": []
 }
