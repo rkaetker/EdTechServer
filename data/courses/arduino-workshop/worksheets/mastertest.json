@@ -1,0 +1,36 @@
+{
+  "id": "mastertest",
+  "label": "LEDs, LCD und Servo – Arbeitsblatt",
+  "course_title": "Arduino Workshop",
+  "title": "LEDs, LCD und Servo steuern",
+  "subtitle": "Arbeitsblatt zum Mastertest",
+  "description": "Passe die Funktionen in den vorbereiteten Knopf-Abfragen nach deinen Ideen an.",
+  "footer": "Yemp EdTech · Arduino Workshop",
+  "elements": [
+    {
+      "type": "table",
+      "heading": "Befehle auf einen Blick",
+      "headers": ["Befehl", "Wirkung"],
+      "rows": [
+        ["lichtschalter(umlegen, \"alle\");", "Schaltet alle angemeldeten LEDs um: An wird Aus, Aus wird An."],
+        ["lichtschalter(an, \"links\");", "Schaltet die LED mit dem Namen links ein. Für rechts den Namen \"rechts\" verwenden."],
+        ["blinken(\"links\", 1, 5);", "Die Werte bedeuten: LED-Name, Blink-Intervall in Sekunden, Laufzeit in Sekunden. Hier blinkt links im Intervall von 1 Sekunde für 5 Sekunden."],
+        ["faden(\"links\", 8, 2);", "Die Werte bedeuten: LED-Name, Laufzeit des Effekts in Sekunden, Dauer eines Fade-Durchlaufs in Sekunden. Hier pulsiert links für 8 Sekunden; ein Durchlauf dauert 2 Sekunden."],
+        ["erste_reihe_zeige(\"Text\");", "Zeigt Text in der ersten LCD-Zeile an. Maximal 16 Zeichen."],
+        ["zweite_reihe_zeige(\"Text\");", "Zeigt Text in der zweiten LCD-Zeile an. Maximal 16 Zeichen."],
+        ["display_an();", "Schaltet das LCD ein."],
+        ["drehe_servo_motor();", "Bewegt den Servo langsam hin und her. In der Gedrückthalten-Abfrage wiederholt aufrufen."]
+      ]
+    },
+    {
+      "type": "instructions",
+      "heading": "Deine Aufgaben",
+      "steps": [
+        {
+          "heading": "Passe die Funktionen an",
+          "text": "Verändere die vorbereiteten Funktionen in den Knopf-Abfragen so, wie du möchtest. Entscheide selbst, was bei klick, doppel_klick und gedrueckt_halten passieren soll. Nutze dafür die Befehle aus der Tabelle und probiere verschiedene LED-, LCD- und Servo-Funktionen aus."
+        }
+      ]
+    }
+  ]
+}
