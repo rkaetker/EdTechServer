@@ -6,14 +6,19 @@
     <article class="lesson-image-block">
         <div class="lesson-image-preview">
             <img
-                src="{{ url_for(
+                src="{% if worksheet_mode %}{{ url_for(
+                    'worksheets.worksheet_image',
+                    course_id=course_id,
+                    filename=image.image
+                ) }}{% else %}{{ url_for(
                     'pages.course_lesson_image',
                     class_id=class_record.id,
                     filename=image.image
-                ) }}"
+                ) }}{% endif %}"
                 alt="{{ image.alt }}"
                 loading="lazy"
             >
+            {% if not worksheet_mode %}
             <button class="lesson-image-zoom" type="button"
                     aria-label="Bild vergrößern: {{ image.heading }}"
                     data-image-src="{{ url_for(
@@ -29,6 +34,7 @@
                     <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"></path>
                 </svg>
             </button>
+            {% endif %}
         </div>
         <div class="lesson-image-caption">
             <h3>{{ image.heading }}</h3>

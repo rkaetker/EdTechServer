@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ worksheet.title }} | Arbeitsblatt | Yemp EdTech</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/shared/colors.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lessons/elements/master.css') }}">
+    {% for element_type in element_types %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/lessons/elements/' ~ element_type ~ '.css') }}">
+    {% endfor %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/worksheets/page.css') }}">
+</head>
+<body class="worksheet-body">
+    <main class="worksheet-page">
+        <div class="worksheet-toolbar">
+            <span>Yemp EdTech · Arbeitsblatt</span>
+            <button type="button" onclick="window.print()">Drucken / als PDF speichern</button>
+        </div>
+
+        <article class="worksheet-document">
+            <header class="worksheet-header">
+                <p class="worksheet-eyebrow">{{ worksheet.course_title or "Arbeitsblatt" }}{% if worksheet.number %} · Stunde {{ worksheet.number }}{% endif %}</p>
+                <h1>{{ worksheet.title }}</h1>
+                {% if worksheet.subtitle %}
+                <p class="worksheet-subtitle">{{ worksheet.subtitle }}</p>
+                {% endif %}
+                {% if worksheet.description %}
+                <p class="worksheet-description">{{ worksheet.description }}</p>
+                {% endif %}
+            </header>
+
+            <section class="worksheet-content">
+                {% for element in worksheet.elements %}
+                {% include "lessons/elements/" ~ element.type ~ ".html" %}
+                {% endfor %}
+            </section>
+            <footer class="worksheet-footer">
+                <time class="worksheet-footer-date">{{ current_date }}</time>
+            </footer>
+        </article>
+    </main>
+</body>
+</html>

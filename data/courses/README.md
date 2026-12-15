@@ -34,3 +34,9 @@
    der Downloadseite der zugehörigen Klassen automatisch angeboten.
 6. Die Kurs-README kann weitere Hinweise zu den Stunden enthalten. Die
    JSON-Datensätze in `lessons/` sind die Laufzeitquelle für ihre Metadaten.
+7. Optionale druckbare Arbeitsblätter werden getrennt davon als
+   `courses/<Kurs-ID>/worksheets/<id>.json` angelegt. Sie verwenden dieselben
+   Elementtypen wie Stunden und sind unter
+   `/courses/<Kurs-ID>/worksheets/<id>` erreichbar. Die Arbeitsblattlogik ist
+   unabhängig von Klassen und Stunden; Format und Beispiel stehen in der
+   kursbezogenen `worksheets/README.md`.

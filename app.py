@@ -11,6 +11,9 @@ from src.content.repository import FileContentRepository
 from src.courses.file_storage import LocalCourseFileStorage
 from src.courses.images import LocalCourseImageStorage
 from src.routes.pages import pages
+from src.worksheet.repository import WorksheetRepository
+from src.worksheet.routes import worksheets
+from src.worksheet.service import WorksheetService
 from settings import (
     CONTENT_DATA_DIR,
     DEFAULT_CLASS_ID,
@@ -31,6 +34,9 @@ def create_app(repository=None):
     app.extensions["course_image_storage"] = LocalCourseImageStorage(
         CONTENT_DATA_DIR
     )
+    app.extensions["worksheet_service"] = WorksheetService(
+        WorksheetRepository(CONTENT_DATA_DIR)
+    )
     app.config["DEFAULT_CLASS_ID"] = DEFAULT_CLASS_ID
     if DEFAULT_CLASS_ID:
         running_class_ids = {
@@ -45,6 +51,7 @@ def create_app(repository=None):
                 "a class with status 'running'."
             )
     app.register_blueprint(pages)
+    app.register_blueprint(worksheets)
 
     @app.context_processor
     def add_common_template_values():

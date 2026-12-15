@@ -1,0 +1,63 @@
+{
+  "id": "zweite-stunde",
+  "label": "LED-Matrix – Arbeitsblatt",
+  "course_title": "Arduino Workshop",
+  "title": "LED-Matrix programmieren",
+  "subtitle": "Spickzettel und Aufgaben zur 2. Stunde",
+  "description": "Die wichtigsten Befehle und Regeln für Symbole, eigene LED-Bilder und Lauftext auf einen Blick.",
+  "number": "02/12",
+  "footer": "Yemp EdTech · Arduino Workshop",
+  "elements": [
+    {
+      "type": "table",
+      "heading": "Befehle auf einen Blick",
+      "subtitle": "Bearbeite in dieser Stunde nur den vorbereiteten Bereich loop().",
+      "headers": ["Befehl", "Wirkung"],
+      "rows": [
+        ["zeige(WLAN);", "Zeigt ein vorbereitetes Symbol. Weitere Namen: SMILEY, HERZ, HAUS, GLUEHBIRNE, STERN, SCHLOSS, ROBOTER, PACMAN, ALIEN."],
+        ["zeige(alles_an);", "Zeigt ein vorbereitetes eigenes Bild. Der Name muss genau so geschrieben werden."],
+        ["zeige(\"Hallo!\", 100);", "Lässt Text über die Matrix laufen. Text in Anführungszeichen; kleinere Zahl = schneller."],
+        ["loeschen();", "Schaltet alle LEDs aus."],
+        ["warte_sekunden(3);", "Pausiert das Programm drei Sekunden."]
+      ]
+    },
+    {
+      "type": "instructions",
+      "heading": "Deine Aufgaben",
+      "steps": [
+        {
+          "heading": "Symbol ändern",
+          "text": "Ersetze WLAN in zeige(WLAN); durch einen anderen vorbereiteten Namen. Achte auf Großbuchstaben und lass die Anführungszeichen weg."
+        },
+        {
+          "heading": "Lauftext anpassen",
+          "text": "Ändere im letzten zeige-Befehl nur den Text zwischen den Anführungszeichen. Verändere die Zahl, um die Laufgeschwindigkeit zu testen."
+        },
+        {
+          "heading": "Eigenes Bild zeichnen",
+          "text": "Ein Bild besteht aus 8 Zeilen und 12 Spalten. Eine 1 schaltet eine LED an, eine 0 lässt sie aus. Sieh dir meine_Symbole.h an und wähle dein Bild anschließend mit zeige(dein_Name); aus."
+        },
+        {
+          "heading": "Matrix drei Sekunden dunkel lassen",
+          "text": "Füge am Ende von loop() zuerst loeschen(); und darunter warte_sekunden(3); ein. Lass setup() und die vorbereiteten Funktionen unverändert."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "heading": "Entwirf ein eigenes 8 × 12-Bild",
+      "subtitle": "Markiere die Felder, in denen eine LED leuchten soll.",
+      "headers": ["Zeile", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+      "rows": [
+        ["1", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["2", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["3", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["4", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["5", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["6", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["7", "", "", "", "", "", "", "", "", "", "", "", ""],
+        ["8", "", "", "", "", "", "", "", "", "", "", "", ""]
+      ]
+    }
+  ]
+}

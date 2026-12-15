@@ -13,6 +13,8 @@ eine gemeinsame Oberfläche öffnen.
   und den für diese Klasse ausgewählten Inhalten.
 - Stellt Inhalte in einer Navigation nach Stunden, Lernmaterialien und
   Lehrerbereichen bereit.
+- Bietet unabhängig von Klassen und Lesson-Seiten druckbare Arbeitsblätter im
+  A4-Format, die im Browser geöffnet und als PDF gespeichert werden können.
 - Bietet im Lehrerbereich eine Downloadseite: Dateien und Ordner stammen aus
   dem `files/`-Verzeichnis des zur Klasse gehörenden Kurses und können als
   gemeinsames ZIP heruntergeladen werden.
@@ -100,12 +102,14 @@ src/
   classes/                  Klassenkontext und Startdialog
   content/                  Repository-Vertrag und Datei-Adapter für Inhalte
   courses/                  Kursbezogene Dateiliste und ZIP-Erstellung
+  worksheet/                Eigenständige Arbeitsblattlogik und Druckroute
   routes/                   HTTP-Routen
 static/
   css/                      Styles nach gemeinsamem UI und Inhaltsbereich
   js/                       JavaScript nach gemeinsamem UI und Inhaltsbereich
 templates/
   lessons/                  Vorlagen für Stunden
+  worksheets/               Eigenständige A4-Druckvorlage
   learning_materials/       Vorlagen für Lernmaterialien
   teacher_pages/             Vorlagen für Lehrerbereiche
   base.html                  gemeinsames Layout
